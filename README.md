@@ -1,199 +1,65 @@
-## About the Project
-
 <p align="center">
+  <img src="assets/banner.png" alt="_CALCULATOR_ Banner" width="100%">
+</p>
 
-<a href="https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR/actions/workflows/ci.yml"><img src="https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR/actions/workflows/ci.yml/badge.svg" alt="CI"></a>   <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT">   <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">   <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">   <img src="https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+# ◈ Web Calculator
 
-✴︎ About
+[![CI](https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR/actions/workflows/ci.yml/badge.svg)](https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR/actions/workflows/ci.yml)
 
-*Provide a concise project description.*
-
-▣ Project Structure
-
-```text
-*No explicit structure section.*
-```
-
-❖ Key Features
-
-*List features here.*
-
-➵ Quick Start
-
-*Fast start instructions.*
-
-⬢ Technologies Used
-
-*List tech.*
-
-➴ System Architecture
-
-```mermaid
-graph TD
-    subgraph View["CSS Grid UI"]
-        Display["LCD\nExpression\n&<br/>Resu\nlt Display"]
-        Keypad["CSS\nGrid\nNumeric<br/>&\nO\nperator Keypad"]
-    end
-
-    subgraph Controller["JS Event Engine"]
-        Keypad --> ClickEvent["Click\n&\nTouch<br/>Event\nHa\nndlers"]
-        ClickEvent --> ActionRouter{"Token Type?"}
-        ActionRouter -- Digit / Dot --> TokenAppend["Append\nCharacter<br/\n>to\nExpression"]
-        ActionRouter -- Operator --> OpAppend["Append\nBinary<br/>Op\nerator"]
-        ActionRouter -- AC --> ClearAll["Reset\nDisplay<br/>Bu\nffer"]
-        ActionRouter -- DEL --> DelChar["Pop\nTrailing<br/>Cha\nracter\n"]
-        ActionRouter -- Equals --> EvalEngine["Expression\nEval<br/>\nEngine"]
-    end
-
-    subgraph Evaluation["Eval & State"]
-        TokenAppend --> Buffer["Current\nExpression<b\nr/>String"]
-        OpAppend --> Buffer
-        DelChar --> Buffer
-        ClearAll --> Buffer
-        Buffer --> Display
-        EvalEngine --> SafeParse["Safe Math\nParser\n&<br/>DivZero\nGuard"]
-        SafeParse --> OutputState["Format\nFloating<br/>\nResult"]
-        OutputState --> Display
-    end
-```
-
-```mermaid
-flowchart TD
-    Input["Tap\nDigit\nor<br/>Operator\nKey"] --> Route{"Action Type?"}
-    Route -- Input --> Update["Update\nExpression<br\n/>Buffer"]
-    Route -- AC / DEL --> Clear["Reset\nor\nPop<br/>Last\nChar\nacter"]
-    Route -- Equals --> Evaluate["Evaluate\nSafe<br/>Ma\nth\nExpression"]
-    Update --> Render["Update\nLCD<br/>Resul\nt\nDisplay"]
-    Clear --> Render
-    Evaluate --> Render
-```
-
-```mermaid
-graph TD
-    subgraph View["CSS Grid UI"]
-        Display["LCD Expression\n&<br/>Result Display"]
-        Keypad["CSS Grid\nNumeric<br/>&\nOperator Keypad"]
-    end
-
-    subgraph Controller["JS Event Engine"]
-        Keypad --> ClickEvent["Click &\nTouch<br/>Event\nHandlers"]
-        ClickEvent --> ActionRouter{"Token Type?"}
-        ActionRouter -- Digit / Dot --> TokenAppend["Append\nCharacter<br/>to\nExpression"]
-        ActionRouter -- Operator --> OpAppend["Append\nBinary<br/>Operator"]
-        ActionRouter -- AC --> ClearAll["Reset\nDisplay<br/>Buffer"]
-        ActionRouter -- DEL --> DelChar["Pop\nTrailing<br/>Character\n"]
-        ActionRouter -- Equals --> EvalEngine["Expression\nEval<br/>Engine"]
-    end
-
-    subgraph Evaluation["Eval & State"]
-        TokenAppend --> Buffer["Current\nExpression<br/>String"]
-        OpAppend --> Buffer
-        DelChar --> Buffer
-        ClearAll --> Buffer
-        Buffer --> Display
-        EvalEngine --> SafeParse["Safe Math Parser\n&<br/>DivZero Guard"]
-        SafeParse --> OutputState["Format\nFloating<br/>Result"]
-        OutputState --> Display
-    end
-```
-
-```mermaid
-flowchart TD
-    Input["Tap Digit\nor<br/>Operator Key"] --> Route{"Action Type?"}
-    Route -- Input --> Update["Update\nExpression<br/>Buffer"]
-    Route -- AC / DEL --> Clear["Reset or\nPop<br/>Last\nCharacter"]
-    Route -- Equals --> Evaluate["Evaluate\nSafe<br/>Math\nExpression"]
-    Update --> Render["Update\nLCD<br/>Result\nDisplay"]
-    Clear --> Render
-    Evaluate --> Render
-```
-
-⟡ Requirements
-
-*Specify requirements.*
-
-▲ Installation
-
-*Installation steps.*
-
-※ Developer
-
-**Isbandu Rahuman R.**
-
-## About The Project
-
+## ◆ About the Project
 Web Calculator is a responsive arithmetic calculator developed using HTML, CSS, and vanilla JavaScript. Created as part of the CodSoft Web Development Internship, it provides clean numerical computation across desktop and mobile screen sizes.
 
-## System Architecture
+## ❖ Key Features
+- Execution of core arithmetic operations (addition, subtraction, multiplication, division).
+- Decimal input handling and mathematical expression evaluation.
+- Clear screen (AC) and single-character delete functionality.
+- Responsive CSS Grid keypad layout with active touch and click feedback.
 
+## ◆ System Architecture
 ```mermaid
 graph TD
-    subgraph View["CSS Grid UI"]
-        Display["LCD Expression &<br/>Result Display"]
-        Keypad["CSS Grid Numeric<br/>& Operator Keypad"]
+    subgraph View ["&nbsp; Responsive CSS Grid UI &nbsp;"]
+        Display["&nbsp; LCD Expression &amp; &nbsp;<br/>&nbsp; Result Display &nbsp;"]
+        Keypad["&nbsp; CSS Grid Numeric &nbsp;<br/>&nbsp; &amp; Operator Keypad &nbsp;"]
     end
 
-    subgraph Controller["JS Event Engine"]
-        Keypad --> ClickEvent["Click & Touch<br/>Event Handlers"]
-        ClickEvent --> ActionRouter{"Token Type?"}
-        ActionRouter -- Digit / Dot --> TokenAppend["Append Character<br/>to Expression"]
-        ActionRouter -- Operator --> OpAppend["Append Binary<br/>Operator"]
-        ActionRouter -- AC --> ClearAll["Reset Display<br/>Buffer"]
-        ActionRouter -- DEL --> DelChar["Pop Trailing<br/>Character"]
-        ActionRouter -- Equals --> EvalEngine["Expression Eval<br/>Engine"]
+    subgraph Controller ["&nbsp; JavaScript Event Listener Engine &nbsp;"]
+        Keypad --> ClickEvent["&nbsp; Click &amp; Touch &nbsp;<br/>&nbsp; Event Handlers &nbsp;"]
+        ClickEvent --> ActionRouter{"&nbsp; Token Type? &nbsp;"}
+        ActionRouter -- Digit / Dot --> TokenAppend["&nbsp; Append Character &nbsp;<br/>&nbsp; to Expression &nbsp;"]
+        ActionRouter -- Operator --> OpAppend["&nbsp; Append Binary &nbsp;<br/>&nbsp; Operator &nbsp;"]
+        ActionRouter -- AC --> ClearAll["&nbsp; Reset Display &nbsp;<br/>&nbsp; Buffer &nbsp;"]
+        ActionRouter -- DEL --> DelChar["&nbsp; Pop Trailing &nbsp;<br/>&nbsp; Character &nbsp;"]
+        ActionRouter -- Equals --> EvalEngine["&nbsp; Expression Evaluation &nbsp;<br/>&nbsp; Engine &nbsp;"]
     end
 
-    subgraph Evaluation["Eval & State"]
-        TokenAppend --> Buffer["Current Expression<br/>String"]
+    subgraph Evaluation ["&nbsp; Evaluation &amp; State Management &nbsp;"]
+        TokenAppend --> Buffer["&nbsp; Current Expression &nbsp;<br/>&nbsp; String &nbsp;"]
         OpAppend --> Buffer
         DelChar --> Buffer
         ClearAll --> Buffer
         Buffer --> Display
-        EvalEngine --> SafeParse["Safe Math Parser &<br/>DivZero Guard"]
-        SafeParse --> OutputState["Format Floating<br/>Result"]
+        EvalEngine --> SafeParse["&nbsp; Safe Math Parser &amp; &nbsp;<br/>&nbsp; DivZero Guard &nbsp;"]
+        SafeParse --> OutputState["&nbsp; Format Floating &nbsp;<br/>&nbsp; Result &nbsp;"]
         OutputState --> Display
     end
 ```
 
-## Workflow / Execution Flow
+## ⬢ Technologies Used
+- HTML5
+- CSS3
+- JavaScript (ES6)
 
-```mermaid
-flowchart TD
-    Input["Tap Digit or<br/>Operator Key"] --> Route{"Action Type?"}
-    Route -- Input --> Update["Update Expression<br/>Buffer"]
-    Route -- AC / DEL --> Clear["Reset or Pop<br/>Last Character"]
-    Route -- Equals --> Evaluate["Evaluate Safe<br/>Math Expression"]
-    Update --> Render["Update LCD<br/>Result Display"]
-    Clear --> Render
-    Evaluate --> Render
+## § Requirements
+- Modern web browser
+
+## ▲ Installation & Execution
+```bash
+# Open index.html directly or serve locally
+python -m http.server 8000
 ```
+Open `http://localhost:8000` in your web browser.
 
-## Usage
-
-1. Navigate to `http://localhost:8000` in a modern web browser.
-2. Use the numeric and operator keypad to enter an arithmetic expression.
-3. Press `=` to evaluate, `DEL` to remove the last character, or `AC` to reset the display.
-
-## Testing
-
-No automated test suite is configured in this repository; validation is performed manually in the browser and via `.github/workflows/ci.yml`.
-
-## Future Improvements
-
-- Add full keyboard shortcut support for digits, operators, Enter, and Backspace.
-- Add a calculation history drawer and scientific function toggles.
-- Add unit tests for expression parsing and division-by-zero handling.
-
-## Contribution
-
-Contributions are welcome. Fork the repository, create a feature branch, and submit a pull request with your changes.
-
-## License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
-## Developer / Credits
-
-Developer: Isbandu Rahuman R.  
-GitHub: [https://github.com/ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
-
+## ※ Developer
+Developer: ISBANDU RAHUMAN R  
+GitHub: https://github.com/ISBANDURAHUMAN-R
