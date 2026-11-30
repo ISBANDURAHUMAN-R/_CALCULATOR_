@@ -11,47 +11,62 @@
 ▣ Project Structure
 
 ```text
-```text
-CODSOFT_taskno_CALCULATOR/
-├── .github/
-│   └── workflows/
-├── assets/
-│   └── banner.png
-├── .gitignore
-├── index.html
-├── LICENSE
-├── README.md
-├── script.js
-└── style.css
-```
+*No explicit structure section.*
 ```
 
 ❖ Key Features
 
-- Execution of core arithmetic operations (addition, subtraction, multiplication, division).
-- Decimal input handling and mathematical expression evaluation.
-- Clear screen (`AC`) and single-character delete (`DEL`) functionality.
-- Responsive CSS Grid keypad layout with active touch and click feedback.
+*List features here.*
 
 ➵ Quick Start
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR.git
-   cd CODSOFT_taskno_CALCULATOR
-   ```
-2. Open `index.html` directly in a browser or start a local HTTP server:
-   ```bash
-   python -m http.server 8000
-   ```
+*Fast start instructions.*
 
 ⬢ Technologies Used
 
-- **Markup:** HTML5
-- **Styling:** CSS3 (CSS Grid)
-- **Logic:** JavaScript (ES6)
+*List tech.*
 
 ➴ System Architecture
+
+```mermaid
+graph TD
+    subgraph View["CSS Grid UI"]
+        Display["LCD\nExpression\n&<br/>Resu\nlt Display"]
+        Keypad["CSS\nGrid\nNumeric<br/>&\nO\nperator Keypad"]
+    end
+
+    subgraph Controller["JS Event Engine"]
+        Keypad --> ClickEvent["Click\n&\nTouch<br/>Event\nHa\nndlers"]
+        ClickEvent --> ActionRouter{"Token Type?"}
+        ActionRouter -- Digit / Dot --> TokenAppend["Append\nCharacter<br/\n>to\nExpression"]
+        ActionRouter -- Operator --> OpAppend["Append\nBinary<br/>Op\nerator"]
+        ActionRouter -- AC --> ClearAll["Reset\nDisplay<br/>Bu\nffer"]
+        ActionRouter -- DEL --> DelChar["Pop\nTrailing<br/>Cha\nracter\n"]
+        ActionRouter -- Equals --> EvalEngine["Expression\nEval<br/>\nEngine"]
+    end
+
+    subgraph Evaluation["Eval & State"]
+        TokenAppend --> Buffer["Current\nExpression<b\nr/>String"]
+        OpAppend --> Buffer
+        DelChar --> Buffer
+        ClearAll --> Buffer
+        Buffer --> Display
+        EvalEngine --> SafeParse["Safe Math\nParser\n&<br/>DivZero\nGuard"]
+        SafeParse --> OutputState["Format\nFloating<br/>\nResult"]
+        OutputState --> Display
+    end
+```
+
+```mermaid
+flowchart TD
+    Input["Tap\nDigit\nor<br/>Operator\nKey"] --> Route{"Action Type?"}
+    Route -- Input --> Update["Update\nExpression<br\n/>Buffer"]
+    Route -- AC / DEL --> Clear["Reset\nor\nPop<br/>Last\nChar\nacter"]
+    Route -- Equals --> Evaluate["Evaluate\nSafe<br/>Ma\nth\nExpression"]
+    Update --> Render["Update\nLCD<br/>Resul\nt\nDisplay"]
+    Clear --> Render
+    Evaluate --> Render
+```
 
 ```mermaid
 graph TD
@@ -99,15 +114,7 @@ flowchart TD
 
 ▲ Installation
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR.git
-   cd CODSOFT_taskno_CALCULATOR
-   ```
-2. Open `index.html` directly in a browser or start a local HTTP server:
-   ```bash
-   python -m http.server 8000
-   ```
+*Installation steps.*
 
 ※ Developer
 
