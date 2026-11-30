@@ -1,65 +1,121 @@
+# ◈ WEB CALCULATOR — Responsive Arithmetic Calculator
+
 <p align="center">
   <img src="assets/banner.png" alt="_CALCULATOR_ Banner" width="100%">
 </p>
 
-# ◈ Web Calculator
+<p align="center">
+  A clean and responsive web calculator built with HTML5, CSS3, and vanilla JavaScript.
+</p>
 
-[![CI](https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR/actions/workflows/ci.yml/badge.svg)](https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR/actions/workflows/ci.yml)
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Responsive-Design-2EA44F" alt="Responsive Design">
+  <a href="https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR/actions/workflows/ci.yml">
+    <img src="https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
+</p>
 
-## ◆ About the Project
-Web Calculator is a responsive arithmetic calculator developed using HTML, CSS, and vanilla JavaScript. Created as part of the CodSoft Web Development Internship, it provides clean numerical computation across desktop and mobile screen sizes.
+---
+
+
+## ✴︎ About
+
+Web Calculator is a responsive arithmetic calculator developed using HTML, CSS, and vanilla JavaScript as part of the CodSoft Web Development Internship.
+
+It provides a simple interface for performing numerical calculations across desktop and mobile devices. The project demonstrates JavaScript event handling, expression processing, DOM manipulation, and responsive CSS Grid layouts.
 
 ## ❖ Key Features
-- Execution of core arithmetic operations (addition, subtraction, multiplication, division).
-- Decimal input handling and mathematical expression evaluation.
-- Clear screen (AC) and single-character delete functionality.
-- Responsive CSS Grid keypad layout with active touch and click feedback.
 
-## ◆ System Architecture
+- **Arithmetic Operations:** Addition, subtraction, multiplication, and division.
+- **Decimal Support:** Handles decimal number input and mathematical expressions.
+- **Clear Function:** AC button resets the complete expression.
+- **Delete Function:** DEL removes the last entered character.
+- **Responsive Keypad:** CSS Grid-based calculator layout.
+- **Interactive Feedback:** Click and touch interactions provide active button feedback.
+- **Expression Evaluation:** Processes mathematical expressions and displays calculated results.
+
+## ➴ System Architecture
+
 ```mermaid
-graph TD
-    subgraph View ["&nbsp; Responsive CSS Grid UI &nbsp;"]
-        Display["&nbsp; LCD Expression &amp; &nbsp;<br/>&nbsp; Result Display &nbsp;"]
-        Keypad["&nbsp; CSS Grid Numeric &nbsp;<br/>&nbsp; &amp; Operator Keypad &nbsp;"]
-    end
+flowchart TD
+    A["User Interaction"] --> B["Calculator Keypad"]
+    B --> C["JavaScript Event Handlers"]
+    C --> D{"Input Type"}
 
-    subgraph Controller ["&nbsp; JavaScript Event Listener Engine &nbsp;"]
-        Keypad --> ClickEvent["&nbsp; Click &amp; Touch &nbsp;<br/>&nbsp; Event Handlers &nbsp;"]
-        ClickEvent --> ActionRouter{"&nbsp; Token Type? &nbsp;"}
-        ActionRouter -- Digit / Dot --> TokenAppend["&nbsp; Append Character &nbsp;<br/>&nbsp; to Expression &nbsp;"]
-        ActionRouter -- Operator --> OpAppend["&nbsp; Append Binary &nbsp;<br/>&nbsp; Operator &nbsp;"]
-        ActionRouter -- AC --> ClearAll["&nbsp; Reset Display &nbsp;<br/>&nbsp; Buffer &nbsp;"]
-        ActionRouter -- DEL --> DelChar["&nbsp; Pop Trailing &nbsp;<br/>&nbsp; Character &nbsp;"]
-        ActionRouter -- Equals --> EvalEngine["&nbsp; Expression Evaluation &nbsp;<br/>&nbsp; Engine &nbsp;"]
-    end
+    D -->|Digit / Decimal| E["Append to Expression"]
+    D -->|Operator| F["Append Operator"]
+    D -->|AC| G["Clear Expression"]
+    D -->|DEL| H["Delete Last Character"]
+    D -->|Equals| I["Expression Evaluation"]
 
-    subgraph Evaluation ["&nbsp; Evaluation &amp; State Management &nbsp;"]
-        TokenAppend --> Buffer["&nbsp; Current Expression &nbsp;<br/>&nbsp; String &nbsp;"]
-        OpAppend --> Buffer
-        DelChar --> Buffer
-        ClearAll --> Buffer
-        Buffer --> Display
-        EvalEngine --> SafeParse["&nbsp; Safe Math Parser &amp; &nbsp;<br/>&nbsp; DivZero Guard &nbsp;"]
-        SafeParse --> OutputState["&nbsp; Format Floating &nbsp;<br/>&nbsp; Result &nbsp;"]
-        OutputState --> Display
-    end
+    E --> J["Expression State"]
+    F --> J
+    G --> J
+    H --> J
+
+    J --> K["Calculator Display"]
+    I --> L["Safe Math Parser"]
+    L --> M["Division-by-Zero Check"]
+    M --> N["Format Calculation Result"]
+    N --> K
+
+    K --> O["Rendered Calculator UI"]
 ```
+
+## ➵ Quick Start
+
+1. Clone the repository.
+2. Open the project directory.
+3. Start a local development server.
+4. Open the calculator in your browser.
 
 ## ⬢ Technologies Used
-- HTML5
-- CSS3
-- JavaScript (ES6)
 
-## § Requirements
+| Technology | Purpose |
+|---|---|
+| HTML5 | Calculator structure |
+| CSS3 | Styling and responsive layout |
+| CSS Grid | Numeric and operator keypad |
+| JavaScript ES6+ | Event handling and calculations |
+| DOM API | Display and interface updates |
+
+## ⟡ Requirements
+
 - Modern web browser
+- Python 3 (for the optional local development server)
 
-## ▲ Installation & Execution
+## ▲ Installation
+
+**1. Clone the repository**
+
 ```bash
-# Open index.html directly or serve locally
+git clone https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR.git
+cd CODSOFT_taskno_CALCULATOR
+```
+
+**2. Start the local server**
+
+```bash
 python -m http.server 8000
 ```
-Open `http://localhost:8000` in your web browser.
+
+**3. Open in your browser**
+
+Visit:
+
+```text
+http://localhost:8000
+```
+
+Alternatively, open `index.html` directly in your browser.
 
 ## ※ Developer
-Developer: ISBANDU RAHUMAN R  
-GitHub: https://github.com/ISBANDURAHUMAN-R
+
+**Created, Developed & Owned by Isbandu Rahuman R**
+
+GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
+
+Web Calculator is an independently developed project demonstrating interactive arithmetic calculations and responsive front-end development using core web technologies.
