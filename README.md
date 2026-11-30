@@ -92,8 +92,8 @@ flowchart TD
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/ISBANDURAHUMAN-R/CODSOFT_taskno_CALCULATOR.git
-cd CODSOFT_taskno_CALCULATOR
+git clone https://github.com/ISBANDURAHUMAN-R/_CALCULATOR_.git
+cd _CALCULATOR_
 ```
 
 **2. Start the local server**
