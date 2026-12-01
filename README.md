@@ -7,7 +7,11 @@
 <p align="center">
   A clean and responsive web calculator built with HTML5, CSS3, and vanilla JavaScript.
 </p>
-
+<p align="center">
+  <a href="https://isbandurahuman-r.github.io/_CALCULATOR_/">
+    <img src="https://img.shields.io/badge/OPEN-LIVE_CALCULATOR-DC143C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Live Calculator">
+  </a>
+</p>
 <p align="center">
   <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
